@@ -23,6 +23,7 @@ import com.batch.android.BatchProfileAttributeEditor;
 import com.batch.android.BatchPushRegistration;
 import com.batch.android.BatchTagCollectionsFetchListener;
 import com.batch.android.BatchEmailSubscriptionState;
+import com.batch.android.BatchEmailOpenTrackingConsent;
 import com.batch.android.BatchSMSSubscriptionState;
 import com.batch.android.BatchUserAttribute;
 import com.batch.android.BatchInboxFetcher;
@@ -43,6 +44,7 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -725,6 +727,9 @@ public class RNBatchModule extends NativeRNBatchModuleSpec {
             } else if (type.equals("setEmailMarketingSubscription")) {
                 String value = action.getString("value");
                 editor.setEmailMarketingSubscription(BatchEmailSubscriptionState.valueOf(value));
+            } else if (type.equals("setEmailOpenTrackingConsent")) {
+                String value = action.getString("value");
+                editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.valueOf(value.toUpperCase(Locale.ROOT)));
             } else if (type.equals("setPhoneNumber")) {
                 ReadableType valueType = action.getType("value");
                 if (valueType.equals(ReadableType.Null)) {
