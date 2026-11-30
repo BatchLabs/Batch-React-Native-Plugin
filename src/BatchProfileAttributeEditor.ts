@@ -9,6 +9,11 @@ export enum BatchEmailSubscriptionState {
 }
 
 /**
+ * Profile consent to email open tracking
+ */
+export type BatchEmailOpenTrackingConsent = 'granted' | 'denied';
+
+/**
  * Enum defining the state of an SMS subscription
  */
 export enum BatchSMSSubscriptionState {
@@ -59,6 +64,11 @@ interface IUserSettingsSetEmailMarketingSubscriptionAction {
   value: BatchEmailSubscriptionState;
 }
 
+interface IUserSettingsSetEmailOpenTrackingConsentAction {
+  type: 'setEmailOpenTrackingConsent';
+  value: BatchEmailOpenTrackingConsent;
+}
+
 interface IUserSettingsSetPhoneNumberAction {
   type: 'setPhoneNumber';
   value: string | null;
@@ -107,6 +117,7 @@ type IUserSettingsAction =
   | IUserSettingsRemoveFromArrayAction
   | IUserSettingsSetEmailAddressAction
   | IUserSettingsSetEmailMarketingSubscriptionAction
+  | IUserSettingsSetEmailOpenTrackingConsentAction
   | IUserSettingsSetPhoneNumberAction
   | IUserSettingsSetSMSMarketingSubscriptionAction
   | IUserSettingsSetTopicPreferencesAction
@@ -221,6 +232,19 @@ export class BatchProfileAttributeEditor {
   public setEmailMarketingSubscription(value: BatchEmailSubscriptionState): BatchProfileAttributeEditor {
     return this.addAction({
       type: 'setEmailMarketingSubscription',
+      value,
+    });
+  }
+
+  /**
+   * Set the profile consent to email open tracking.
+   *
+   * Tells Batch whether opens of the emails sent to this profile may be tracked.
+   * @param value The email open tracking consent. Must be "granted" or "denied".
+   */
+  public setEmailOpenTrackingConsent(value: BatchEmailOpenTrackingConsent): BatchProfileAttributeEditor {
+    return this.addAction({
+      type: 'setEmailOpenTrackingConsent',
       value,
     });
   }

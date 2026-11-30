@@ -613,6 +613,15 @@ static RNBatchEventDispatcher* dispatcher = nil;
             }
         }
 
+        else if([type isEqualToString:@"setEmailOpenTrackingConsent"]) {
+            NSString* value = action[@"value"];
+            if([value isEqualToString:@"granted"]) {
+                [editor setEmailOpenTrackingConsent:BatchEmailOpenTrackingConsentGranted];
+            } else if ([value isEqualToString:@"denied"]) {
+                [editor setEmailOpenTrackingConsent:BatchEmailOpenTrackingConsentDenied];
+            }
+        }
+
         else if([type isEqualToString:@"setPhoneNumber"]) {
             [editor setPhoneNumber:[self safeNilValue:action[@"value"]] error:nil];
         }
