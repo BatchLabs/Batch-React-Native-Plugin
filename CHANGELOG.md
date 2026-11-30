@@ -1,3 +1,10 @@
+UPCOMING
+----
+
+**Profile**
+- Added `setEmailOpenTrackingConsent` API to the `BatchProfileAttributeEditor`, along with the `BatchEmailOpenTrackingConsent` type (`"granted"` or `"denied"`), to tell Batch whether the profile consents to email open tracking.
+
+
 12.3.2
 ----
 
