@@ -7,6 +7,7 @@ export * from './BatchUser';
 export * from './BatchUserAttribute';
 export * from './BatchEventEmitter';
 export * from './BatchProfile';
+export * from './BatchProfileAttributeEditor';
 
 const RNBatch = require('./NativeRNBatchModule').default;
 
