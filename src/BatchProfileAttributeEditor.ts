@@ -9,9 +9,12 @@ export enum BatchEmailSubscriptionState {
 }
 
 /**
- * Profile consent to email open tracking
+ * Enum defining the profile consent to email open tracking
  */
-export type BatchEmailOpenTrackingConsent = 'granted' | 'denied';
+export enum BatchEmailOpenTrackingConsent {
+  GRANTED = 'GRANTED',
+  DENIED = 'DENIED',
+}
 
 /**
  * Enum defining the state of an SMS subscription

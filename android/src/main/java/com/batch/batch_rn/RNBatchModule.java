@@ -44,7 +44,6 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -729,7 +728,7 @@ public class RNBatchModule extends NativeRNBatchModuleSpec {
                 editor.setEmailMarketingSubscription(BatchEmailSubscriptionState.valueOf(value));
             } else if (type.equals("setEmailOpenTrackingConsent")) {
                 String value = action.getString("value");
-                editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.valueOf(value.toUpperCase(Locale.ROOT)));
+                editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.valueOf(value));
             } else if (type.equals("setPhoneNumber")) {
                 ReadableType valueType = action.getType("value");
                 if (valueType.equals(ReadableType.Null)) {
