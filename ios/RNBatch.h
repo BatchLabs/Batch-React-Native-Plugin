@@ -1,4 +1,4 @@
-#define PluginVersion "ReactNative/12.3.2"
+#define PluginVersion "ReactNative/12.4.0"
 
 @interface RNBatch: NSObject
 
