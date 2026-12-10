@@ -615,9 +615,9 @@ static RNBatchEventDispatcher* dispatcher = nil;
 
         else if([type isEqualToString:@"setEmailOpenTrackingConsent"]) {
             NSString* value = action[@"value"];
-            if([value isEqualToString:@"granted"]) {
+            if([value isEqualToString:@"GRANTED"]) {
                 [editor setEmailOpenTrackingConsent:BatchEmailOpenTrackingConsentGranted];
-            } else if ([value isEqualToString:@"denied"]) {
+            } else if ([value isEqualToString:@"DENIED"]) {
                 [editor setEmailOpenTrackingConsent:BatchEmailOpenTrackingConsentDenied];
             }
         }

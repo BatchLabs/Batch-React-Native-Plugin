@@ -5,7 +5,7 @@ jest.mock('../src/NativeRNBatchModule', () => ({
   default: { profile_saveEditor: mockSaveEditor },
 }));
 
-import { BatchProfileAttributeEditor } from '../src/BatchProfileAttributeEditor';
+import { BatchEmailOpenTrackingConsent, BatchProfileAttributeEditor } from '../src/BatchProfileAttributeEditor';
 
 describe('BatchProfileAttributeEditor', () => {
   beforeEach(() => {
@@ -13,11 +13,14 @@ describe('BatchProfileAttributeEditor', () => {
   });
 
   it('serializes setEmailOpenTrackingConsent', () => {
-    new BatchProfileAttributeEditor().setEmailOpenTrackingConsent('granted').setEmailOpenTrackingConsent('denied').save();
+    new BatchProfileAttributeEditor()
+      .setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.GRANTED)
+      .setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.DENIED)
+      .save();
 
     expect(mockSaveEditor).toHaveBeenCalledWith([
-      { type: 'setEmailOpenTrackingConsent', value: 'granted' },
-      { type: 'setEmailOpenTrackingConsent', value: 'denied' },
+      { type: 'setEmailOpenTrackingConsent', value: 'GRANTED' },
+      { type: 'setEmailOpenTrackingConsent', value: 'DENIED' },
     ]);
   });
 });
