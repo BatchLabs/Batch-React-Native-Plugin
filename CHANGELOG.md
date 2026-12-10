@@ -4,6 +4,9 @@ UPCOMING
 **Plugin**
 - Updated Batch to 3.5
 
+**iOS**
+- Swift Package Manager support is no longer experimental. It has been validated with React Native 0.89, where Swift Package Manager is the default for new iOS apps.
+
 **Profile**
 - Added `setEmailOpenTrackingConsent` API to the `BatchProfileAttributeEditor`, along with the `BatchEmailOpenTrackingConsent` enum, to tell Batch whether the profile consents to email open tracking.
 
